@@ -7,7 +7,7 @@
           Escolha o <em class="text-primary-500">tempo de totem</em> do seu evento
         </h2>
         <p v-reveal="{ delay: 160 }" class="mt-4 text-lg text-ink-muted">
-          Quanto mais horas, mais jogos de presente: a cada hora a mais, <strong class="text-ink">1 jogo extra grátis</strong>.
+          Quanto mais horas, mais jogos de presente: <strong class="text-ink">2 horas, 2 jogos grátis; 3 horas, 3 jogos; 4 horas, 4 jogos</strong>.
         </p>
       </div>
 

@@ -93,12 +93,6 @@
       </div>
     </div>
 
-    <p class="mx-auto mt-8 max-w-7xl px-5 text-xs text-ink-soft sm:px-8">
-      Fotos e vídeos ilustrativos do banco gratuito
-      <a href="https://www.pexels.com" target="_blank" rel="noopener" class="underline hover:text-ink">Pexels</a>,
-      usados enquanto não publicamos o material dos nossos eventos.
-    </p>
-
     <!-- visualizador -->
     <Teleport to="body">
       <Transition name="lp-lightbox">

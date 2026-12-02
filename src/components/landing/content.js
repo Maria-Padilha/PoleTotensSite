@@ -8,6 +8,7 @@ import {
   Mic,
   Timer,
   Crosshair,
+  Apple,
   Trophy,
   Users,
   Palette,
@@ -83,6 +84,13 @@ export const games = [
     tagline: 'Reflexo, mira e muita tensão',
     text: 'Uma barra vai e volta: toque para parar dentro da zona. A cada acerto a zona encolhe e a barra acelera. Rápido, viciante e fácil de entender.',
   },
+  {
+    slug: 'corta-frutas',
+    name: 'Corta Frutas',
+    icon: Apple,
+    tagline: 'Deslize o dedo e fatie tudo',
+    text: 'Frutas voam pela tela e você corta com o dedo, no estilo Fruit Ninja. Combos valem pontos extras, mas cuidado com as bombas! Quem fizer mais pontos sobe no ranking.',
+  },
 ]
 
 export const pillars = [
@@ -136,38 +144,46 @@ export const quickChips = [
   { icon: Users, label: 'Captação de leads' },
 ]
 
-// Fotos e vídeos da galeria. Por enquanto são imagens de banco gratuito (Pexels,
-// uso livre) só pra ilustrar. Pra trocar pelos seus: ponha os arquivos em
-// `public/landing/` e use o caminho em `src` (ex: '/landing/totem-evento.jpg');
-// nos vídeos, `poster` é a imagem de capa.
-const PEXELS_PHOTO = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200`
-const PEXELS_VIDEO = (id, file) => `https://videos.pexels.com/video-files/${id}/${file}`
-
+// Fotos e vídeos da galeria, em `public/landing/` (vídeos em MP4 comprimido + imagem de capa).
+// Os originais pesados ficam em `src/assets/img/` (fora do Git). Pra acrescentar mais um item,
+// comprima o vídeo pra MP4 (720p) e use o caminho em `src`; `poster` é a imagem de capa.
 export const media = [
   {
     type: 'video',
-    title: 'Diversão no estande',
-    caption: 'Convidados jogando e disputando',
-    src: PEXELS_VIDEO(9834662, '9834662-hd_1280_720_24fps.mp4'),
-    poster: 'https://images.pexels.com/videos/9834662/bowding-cocktails-family-fun-9834662.jpeg',
+    title: 'Direto do evento',
+    caption: 'Convidados descobrindo o totem interativo',
+    src: '/landing/evento-real.mp4',
+    poster: '/landing/evento-real.jpg',
   },
-  { type: 'photo', title: 'Roleta de brindes', caption: 'Prêmios e atração para o evento', src: PEXELS_PHOTO(37748388) },
-  { type: 'photo', title: 'Competição entre amigos', caption: 'Quem faz mais pontos?', src: PEXELS_PHOTO(7915382) },
+  { type: 'photo', title: 'O totem no evento', caption: 'Pronto para receber os convidados', src: '/landing/totem.jpg' },
+  {
+    type: 'video',
+    title: 'Corta Frutas',
+    caption: 'Fatiando frutas com o dedo na tela',
+    src: '/landing/corta-frutas.mp4',
+    poster: '/landing/corta-frutas.jpg',
+  },
   {
     type: 'video',
     title: 'Karaokê',
     caption: 'Cantando juntos com a letra na tela',
-    src: PEXELS_VIDEO(6761267, '6761267-hd_1280_720_25fps.mp4'),
-    poster: 'https://images.pexels.com/videos/6761267/pexels-photo-6761267.jpeg',
+    src: '/landing/karaoke.mp4',
+    poster: '/landing/karaoke.jpg',
   },
-  { type: 'photo', title: 'Jogo da memória', caption: 'Cartas e diversão em grupo', src: PEXELS_PHOTO(8111370) },
-  { type: 'photo', title: 'Comemoração', caption: 'O ranking sai, a festa começa', src: PEXELS_PHOTO(7693713) },
+  { type: 'photo', title: 'Equipe Pole Eventos', caption: 'A gente cuida de tudo no seu evento', src: '/landing/donos.jpg' },
   {
     type: 'video',
-    title: 'Para todas as idades',
-    caption: 'Jogos que reúnem a família',
-    src: PEXELS_VIDEO(9833851, '9833851-hd_1280_720_24fps.mp4'),
-    poster: 'https://images.pexels.com/videos/9833851/bowding-cocktails-family-fun-9833851.jpeg',
+    title: 'Acerte o Tempo',
+    caption: 'Pare o cronômetro no instante certo',
+    src: '/landing/acerte-o-tempo.mp4',
+    poster: '/landing/acerte-o-tempo.jpg',
+  },
+  {
+    type: 'video',
+    title: 'Pare no Alvo',
+    caption: 'Reflexo e mira valendo ranking',
+    src: '/landing/pare-no-alvo.mp4',
+    poster: '/landing/pare-no-alvo.jpg',
   },
 ]
 
@@ -189,12 +205,12 @@ export function whatsappLink(text = '') {
   return `https://wa.me/${WHATSAPP_NUMBER}${text ? `?text=${encodeURIComponent(text)}` : ''}`
 }
 
-// Planos por duração do evento. A cada hora a mais, 1 jogo extra de graça:
-// 2h = 1 jogo grátis, 3h = 2, 4h = 3.
+// Planos por duração do evento: jogos grátis iguais às horas contratadas.
+// 2h = 2 jogos grátis, 3h = 3, 4h = 4.
 export const plans = [
-  { hours: 2, tagline: 'Para eventos curtos', freeGames: 1, popular: false },
-  { hours: 3, tagline: 'O mais escolhido', freeGames: 2, popular: true },
-  { hours: 4, tagline: 'Para eventos longos', freeGames: 3, popular: false },
+  { hours: 2, tagline: 'Para eventos curtos', freeGames: 2, popular: false },
+  { hours: 3, tagline: 'O mais escolhido', freeGames: 3, popular: true },
+  { hours: 4, tagline: 'Para eventos longos', freeGames: 4, popular: false },
 ]
 
 export const planIncludes = [

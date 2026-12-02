@@ -21,3 +21,6 @@ pnpm-debug.log*
 *.njsproj
 *.sln
 *.sw?
+
+# originais pesados (os otimizados ficam em public/landing)
+src/assets/img/

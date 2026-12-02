@@ -10,14 +10,14 @@
           Jogue do jeito que o <em class="lp-gradient-text">convidado vai jogar</em>
         </h2>
         <p v-reveal="{ delay: 160 }" class="mt-5 text-lg leading-relaxed text-white/70">
-          Este é um jogo de verdade, rodando numa tela de totem: um caça-palavras com 3 palavras escondidas e 30
-          segundos no cronômetro. Toque em começar e encontre todas antes do tempo acabar.
+          Este é um jogo de verdade, rodando numa tela de totem: o Acerte o Tempo. Um tempo é sorteado e o cronômetro
+          começa a correr. Toque em parar no instante certo e chegue o mais perto possível do alvo.
         </p>
 
         <ul v-reveal="{ delay: 240 }" class="mt-8 space-y-3 text-white/80">
-          <li class="flex items-center gap-3"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-primary-300"><MousePointerClick :size="16" /></span> Arraste o dedo (ou o mouse) sobre as letras</li>
-          <li class="flex items-center gap-3"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-primary-300"><Timer :size="16" /></span> 30 segundos; cada erro custa alguns segundos</li>
-          <li class="flex items-center gap-3"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-primary-300"><Trophy :size="16" /></span> No evento de verdade, a pontuação entra no ranking</li>
+          <li class="flex items-center gap-3"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-primary-300"><MousePointerClick :size="16" /></span> Toque (ou clique) em PARAR quando achar que chegou no tempo</li>
+          <li class="flex items-center gap-3"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-primary-300"><Timer :size="16" /></span> Acompanhe o cronômetro e pare o mais perto possível do alvo</li>
+          <li class="flex items-center gap-3"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-primary-300"><Trophy :size="16" /></span> No evento de verdade, quem chegar mais perto sobe no ranking</li>
         </ul>
 
         <Transition name="lp-fade">
@@ -39,11 +39,11 @@
         <div class="lp-totem">
           <div ref="screen" class="lp-totem-screen" :style="{ height: `${STAGE_H * scale}px` }">
             <div class="lp-stage" :style="{ transform: `scale(${scale})` }">
-              <CacaPalavrasPlayer
+              <AcerteTempoPlayer
                 v-if="scale > 0"
-                title="Caça-Palavras"
+                title="Acerte o Tempo"
                 :config="demoConfig"
-                :top-inset="0"
+                :top-inset="90"
                 @finished="played = true"
               />
             </div>
@@ -60,7 +60,7 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { ArrowRight, MousePointerClick, Timer, Trophy } from '@lucide/vue'
-import CacaPalavrasPlayer from '@/games/caca-palavras/CacaPalavrasPlayer.vue'
+import AcerteTempoPlayer from '@/games/acerte-o-tempo/AcerteTempoPlayer.vue'
 import { vReveal } from '@/directives/reveal'
 
 // Tamanho real de uma tela de totem em pé; o jogo roda nele e é reduzido
@@ -71,18 +71,12 @@ const STAGE_H = 1920
 const demoConfig = {
   theme: 'claro',
   primary_color: '#10939b',
-  headline: 'Ache as 3 palavras',
-  subtitle: 'antes que o tempo acabe',
+  headline: 'Pare no tempo certo',
+  subtitle: 'e chegue pertinho do alvo',
   start_button_text: 'Começar',
-  timer_seconds: 30,
-  points_per_question: 10,
-  win_threshold: 60,
   sound_enabled: false,
-  words: [
-    { id: 'w1', word: 'TOTEM' },
-    { id: 'w2', word: 'JOGAR' },
-    { id: 'w3', word: 'FESTA' },
-  ],
+  // alvo de 2 a 5 s, com o cronômetro sempre visível
+  timing: { min_seconds: 2, max_seconds: 5, hide_clock: false },
 }
 
 const screen = ref(null)
