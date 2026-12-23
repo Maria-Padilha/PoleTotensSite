@@ -112,12 +112,19 @@ export const pillars = [
 ]
 
 export const features = [
-  { icon: Trophy, title: 'Ranking ao vivo', text: 'Disputa na tela do totem, por jogo e geral.' },
+  { icon: Trophy, title: 'Ranking ao vivo', text: 'Disputa na tela do totem, por jogo e geral, com brindes para o top 3 do ranking geral.' },
   { icon: Users, title: 'Captação de leads', text: 'Nome, telefone, e-mail e Instagram antes de jogar. Lista pronta para baixar.' },
   { icon: Sparkles, title: 'Recap do evento', text: 'Uma retrospectiva animada com números, ranking e destaques.' },
   { icon: Monitor, title: 'Modo atração', text: 'Com o totem parado, a tela chama atenção com o ranking e os destaques.' },
   { icon: Lock, title: 'Acesso protegido', text: 'Senha no totem e por evento, para ninguém mexer onde não deve.' },
   { icon: Wand2, title: 'Preview e aprovação', text: 'Você vê e aprova o jogo antes de ir para o totem.' },
+]
+
+// Pódio do ranking geral: a ordem na tela é 2º, 1º, 3º (o 1º no meio e mais alto).
+export const podium = [
+  { place: 2, label: '2º lugar', height: 'h-28', tone: 'from-slate-200 to-slate-400', ring: 'ring-slate-300/60' },
+  { place: 1, label: '1º lugar', height: 'h-40', tone: 'from-amber-200 to-amber-400', ring: 'ring-amber-300/70' },
+  { place: 3, label: '3º lugar', height: 'h-20', tone: 'from-orange-300 to-orange-500', ring: 'ring-orange-300/60' },
 ]
 
 export const steps = [
@@ -216,6 +223,7 @@ export const plans = [
 export const planIncludes = [
   'Jogos personalizados com a sua marca',
   'Ranking em tempo real no totem',
+  'Brindes para o top 3 do ranking geral',
   'Captação de leads com lista para baixar',
   'Recap animado do evento',
 ]

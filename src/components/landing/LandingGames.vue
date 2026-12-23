@@ -88,15 +88,49 @@
             </div>
           </div>
         </div>
+
+        <!-- pódio: brindes pro top 3 do ranking geral -->
+        <div class="mt-12 grid items-center gap-8 border-t border-white/10 pt-10 lg:grid-cols-[1fr_auto] lg:gap-14">
+          <div v-reveal class="max-w-xl">
+            <span class="inline-flex items-center gap-2 rounded-full bg-amber-300/15 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-amber-300">
+              <Gift :size="14" /> Premiação
+            </span>
+            <h3 class="mt-4 font-elegant text-2xl !text-white sm:text-3xl">
+              Brindes para o <em class="lp-gradient-text">top 3 do ranking geral</em>
+            </h3>
+            <p class="mt-3 leading-relaxed text-white/65">
+              Os convidados disputam entre todos os jogos do totem, e os três primeiros do ranking geral levam brindes
+              para casa. Mais motivo para jogar, voltar e chamar os amigos.
+            </p>
+          </div>
+
+          <div v-reveal="{ delay: 120 }" class="mx-auto flex w-full max-w-sm items-end justify-center gap-3 lg:mx-0">
+            <div v-for="step in podium" :key="step.place" class="flex flex-1 flex-col items-center">
+              <span
+                class="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-amber-300 ring-2"
+                :class="step.ring"
+              >
+                <Gift :size="22" />
+              </span>
+              <div
+                class="flex w-full items-start justify-center rounded-t-2xl bg-gradient-to-b pt-3 shadow-lg"
+                :class="[step.height, step.tone]"
+              >
+                <span class="font-heading text-3xl font-extrabold text-primary-900">{{ step.place }}º</span>
+              </div>
+              <span class="mt-2 text-xs font-bold uppercase tracking-[0.15em] text-white/55">{{ step.label }}</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
-import { ArrowRight, Sparkles } from '@lucide/vue'
+import { ArrowRight, Gift, Sparkles } from '@lucide/vue'
 import { vReveal } from '@/directives/reveal'
-import { games, pillars, features } from './content'
+import { games, pillars, features, podium } from './content'
 
 function scrollToQuote() {
   document.getElementById('orcamento')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
